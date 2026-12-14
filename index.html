@@ -405,6 +405,11 @@
           8px 8px 0 #c8ad7a,
           0 10px 22px #695c3c20;
       }
+      .story-book[hidden],
+      .story-video-frame[hidden],
+      .book-instruction[hidden] {
+        display: none;
+      }
       .story-book {
         cursor: pointer;
         color: inherit;
@@ -1005,7 +1010,10 @@
         }
       };
       document.addEventListener("visibilitychange", () => {
-        if (invitationOpened && !document.hidden && video.paused) {
+        if (document.hidden) return;
+        if (storyOpened && storyVideo.paused) {
+          startStoryPlayback();
+        } else if (invitationOpened && video.paused) {
           startVideoPlayback();
         }
       });
