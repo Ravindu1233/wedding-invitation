@@ -331,11 +331,16 @@
           italic 19px/1.4 Georgia,
           serif;
       }
+      .heart-date {
+        visibility: hidden;
+      }
+      .heart-scratch.revealed .heart-date {
+        visibility: visible;
+      }
       #scratchCanvas {
         inset: 6px 7px 9px;
         width: calc(100% - 14px);
         height: calc(100% - 15px);
-        clip-path: url(#heartClip);
         touch-action: none;
         cursor: grab;
       }
@@ -471,6 +476,7 @@
           loop
           playsinline
           preload="metadata"
+          poster="images/invitation-art.jpg"
           tabindex="-1"
           aria-label="Wedding invitation video for Sakuni and Ravindu"
         >
@@ -609,10 +615,8 @@
       let invitationOpened = false;
       $("open").onclick = () => {
         invitationOpened = true;
-        const video = $("invitationVideo");
         video.muted = false;
-        const playback = video.play();
-        if (playback) playback.catch(() => {});
+        startVideoPlayback();
         $("gate").classList.add("go");
         setTimeout(() => $("gate").remove(), 1500);
       };
@@ -631,6 +635,22 @@
         '<small class="scratch-hint">TO FIND OUR<br />WEDDING DATE</small>';
       const scratchCanvas = $("scratchCanvas");
       const scratchContext = scratchCanvas.getContext("2d");
+      const heartPath = () => {
+        const w = scratchCanvas.width;
+        const h = scratchCanvas.height;
+        scratchContext.beginPath();
+        scratchContext.moveTo(w * 0.5, h * 0.94);
+        scratchContext.bezierCurveTo(w * 0.44, h * 0.87, w * 0.08, h * 0.61, w * 0.05, h * 0.38);
+        scratchContext.bezierCurveTo(w * 0.01, h * 0.14, w * 0.28, h * 0.05, w * 0.43, h * 0.2);
+        scratchContext.bezierCurveTo(w * 0.47, h * 0.24, w * 0.49, h * 0.28, w * 0.5, h * 0.32);
+        scratchContext.bezierCurveTo(w * 0.51, h * 0.28, w * 0.53, h * 0.24, w * 0.57, h * 0.2);
+        scratchContext.bezierCurveTo(w * 0.72, h * 0.05, w * 0.99, h * 0.14, w * 0.95, h * 0.38);
+        scratchContext.bezierCurveTo(w * 0.92, h * 0.61, w * 0.56, h * 0.87, w * 0.5, h * 0.94);
+        scratchContext.closePath();
+      };
+      scratchContext.save();
+      heartPath();
+      scratchContext.clip();
       scratchContext.fillStyle = "#e8d7a6";
       scratchContext.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
       scratchContext.fillStyle = "#715c43";
@@ -641,8 +661,8 @@
       scratchContext.letterSpacing = "2px";
       scratchContext.fillText("TO FIND OUR", scratchCanvas.width / 2, 137);
       scratchContext.fillText("WEDDING DATE", scratchCanvas.width / 2, 154);
+      scratchContext.restore();
       let scratching = false;
-      let scratchedPoints = 0;
       const scratchAt = (event) => {
         if (!scratching) return;
         const rect = scratchCanvas.getBoundingClientRect();
@@ -654,7 +674,23 @@
         scratchContext.beginPath();
         scratchContext.arc(x, y, 18, 0, Math.PI * 2);
         scratchContext.fill();
-        if (++scratchedPoints > 90) scratchCanvas.remove();
+      };
+      const revealHeartDate = () => {
+        scratchCanvas.closest(".heart-scratch").classList.add("revealed");
+        scratchCanvas.remove();
+      };
+      const checkScratchProgress = () => {
+        const pixels = scratchContext.getImageData(
+          0,
+          0,
+          scratchCanvas.width,
+          scratchCanvas.height,
+        ).data;
+        let cleared = 0;
+        for (let i = 3; i < pixels.length; i += 4) {
+          if (pixels[i] < 16) cleared++;
+        }
+        if (cleared / (pixels.length / 4) > 0.62) revealHeartDate();
       };
       scratchCanvas.onpointerdown = (event) => {
         scratching = true;
@@ -662,7 +698,10 @@
         scratchAt(event);
       };
       scratchCanvas.onpointermove = scratchAt;
-      scratchCanvas.onpointerup = () => (scratching = false);
+      scratchCanvas.onpointerup = () => {
+        scratching = false;
+        checkScratchProgress();
+      };
       scratchCanvas.onpointercancel = () => (scratching = false);
       function tick() {
         let s = Math.max(0, ((start - Date.now()) / 1000) | 0);
@@ -706,9 +745,7 @@
       const video = $("invitationVideo");
       const musicButton = $("music");
       video.addEventListener("pause", () => {
-        if (!invitationOpened) return;
-        const playback = video.play();
-        if (playback) playback.catch(() => {});
+        if (invitationOpened && !document.hidden) startVideoPlayback();
       });
       const updateMusicButton = () => {
         musicButton.setAttribute(
@@ -719,12 +756,26 @@
         );
         musicButton.dataset.sound = video.muted ? "off" : "on";
       };
+      const startVideoPlayback = () => {
+        const playback = video.play();
+        if (playback) {
+          playback.catch(() => {
+            video.muted = true;
+            updateMusicButton();
+            video.play().catch(() => {});
+          });
+        }
+      };
+      document.addEventListener("visibilitychange", () => {
+        if (invitationOpened && !document.hidden && video.paused) {
+          startVideoPlayback();
+        }
+      });
       video.onvolumechange = updateMusicButton;
       musicButton.onclick = () => {
         video.muted = !video.muted;
         if (video.paused) {
-          const playback = video.play();
-          if (playback) playback.catch(() => {});
+          startVideoPlayback();
         }
         updateMusicButton();
       };
