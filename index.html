@@ -973,18 +973,26 @@
         );
       };
       const video = $("invitationVideo");
+      const storyBook = $("storyBook");
+      const storyVideo = $("storyVideo");
+      const storyVideoFrame = $("storyVideoFrame");
+      const bookInstruction = $("bookInstruction");
       const musicButton = $("music");
+      let activeVideo = video;
+      let storyOpened = false;
       video.addEventListener("pause", () => {
-        if (invitationOpened && !document.hidden) startVideoPlayback();
+        if (invitationOpened && !storyOpened && !document.hidden) {
+          startVideoPlayback();
+        }
       });
       const updateMusicButton = () => {
         musicButton.setAttribute(
           "aria-label",
-          video.muted
+          activeVideo.muted
             ? "Turn invitation sound on"
             : "Turn invitation sound off",
         );
-        musicButton.dataset.sound = video.muted ? "off" : "on";
+        musicButton.dataset.sound = activeVideo.muted ? "off" : "on";
       };
       const startVideoPlayback = () => {
         const playback = video.play();
@@ -1002,10 +1010,52 @@
         }
       });
       video.onvolumechange = updateMusicButton;
+      const startStoryPlayback = () => {
+        const playback = storyVideo.play();
+        if (playback) {
+          playback.catch(() => {
+            storyVideo.muted = true;
+            updateMusicButton();
+            storyVideo.play().catch(() => {});
+          });
+        }
+      };
+      storyBook.onclick = () => {
+        storyOpened = true;
+        activeVideo = storyVideo;
+        updateMusicButton();
+        video.pause();
+        storyBook.hidden = true;
+        bookInstruction.hidden = true;
+        storyVideoFrame.hidden = false;
+        startStoryPlayback();
+      };
+      storyVideo.addEventListener("pause", () => {
+        if (storyOpened && !document.hidden) startStoryPlayback();
+      });
+      storyVideo.onended = () => {
+        storyOpened = false;
+        storyVideoFrame.hidden = true;
+        storyBook.hidden = false;
+        bookInstruction.hidden = false;
+        activeVideo = video;
+        updateMusicButton();
+        startVideoPlayback();
+      };
+      storyVideo.onerror = () => {
+        if (!storyOpened) return;
+        storyOpened = false;
+        storyVideoFrame.hidden = true;
+        storyBook.hidden = false;
+        bookInstruction.hidden = false;
+        activeVideo = video;
+        updateMusicButton();
+      };
       musicButton.onclick = () => {
-        video.muted = !video.muted;
-        if (video.paused) {
-          startVideoPlayback();
+        activeVideo.muted = !activeVideo.muted;
+        if (activeVideo.paused) {
+          if (activeVideo === storyVideo) startStoryPlayback();
+          else startVideoPlayback();
         }
         updateMusicButton();
       };
