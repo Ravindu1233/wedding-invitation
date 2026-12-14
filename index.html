@@ -732,6 +732,17 @@
       .closing-names { margin: 0 0 20px; color: #66584a; font: 400 18px/1.5 Marcellus, Georgia, serif; letter-spacing: 0.07em; }
       .closing-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
       .closing-contacts .btn { margin: 3px; padding: 10px 14px; color: #75634b; font-size: 11px; letter-spacing: 0.08em; }
+      .scroll-reveal main > section:not(.hero) {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 700ms ease,
+          transform 700ms cubic-bezier(0.2, 0.65, 0.25, 1);
+      }
+      .scroll-reveal main > section:not(.hero).revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
       .invitation-poster {
         display: block;
         width: 100%;
@@ -944,6 +955,11 @@
       @media (prefers-reduced-motion: reduce) {
         #gate,
         #openingPrompt {
+          transition: none;
+        }
+        .scroll-reveal main > section:not(.hero) {
+          opacity: 1;
+          transform: none;
           transition: none;
         }
       }
@@ -1294,6 +1310,24 @@
         groomTel: "+94704145564",
       };
       const $ = (id) => document.getElementById(id);
+      const sectionsToReveal = document.querySelectorAll("main > section:not(.hero)");
+      if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("revealed");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        document.documentElement.classList.add("scroll-reveal");
+        sectionsToReveal.forEach((section) => sectionObserver.observe(section));
+      } else {
+        sectionsToReveal.forEach((section) => section.classList.add("revealed"));
+      }
       document
         .querySelectorAll("[data-c]")
         .forEach((e) => (e.textContent = C[e.dataset.c]));
