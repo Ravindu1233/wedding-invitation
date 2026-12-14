@@ -389,8 +389,7 @@
         margin: 11px auto 27px;
         color: #b99a5d;
       }
-      .story-book,
-      .story-video-frame {
+      .story-book {
         position: relative;
         display: block;
         width: min(270px, 78vw);
@@ -406,7 +405,6 @@
           0 10px 22px #695c3c20;
       }
       .story-book[hidden],
-      .story-video-frame[hidden],
       .book-instruction[hidden] {
         display: none;
       }
@@ -424,42 +422,156 @@
         inset: 8px;
         border: 1px solid #ddc995;
         pointer-events: none;
+        z-index: 2;
       }
       .story-book:after {
         inset: 12px;
         border-color: #eee2c5;
       }
-      .story-cover-art {
-        width: 100%;
-        height: 100%;
-      }
-      .story-cover-label {
+      .story-cover-video {
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 18%;
-        color: #9c8150;
-        font:
-          400 23px/1.2 Marcellus,
-          Georgia,
-          serif;
+        inset: 14px;
+        width: calc(100% - 28px);
+        height: calc(100% - 28px);
+        object-fit: cover;
+        z-index: 0;
+        pointer-events: none;
       }
       .book-instruction {
         margin: 34px 0 0;
         color: #a09783;
         font-size: 9px;
         letter-spacing: 0.3em;
+        cursor: pointer;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
       }
-      .story-video-frame {
-        padding: 8px;
+      .story-pager {
+        width: min(300px, 86vw);
+        margin: 0 auto;
+        scroll-margin-top: max(10px, env(safe-area-inset-top, 0px));
       }
-      .story-video {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        background: #eee5d2;
+      .story-pager[hidden] {
+        display: none;
+      }
+      .story-page-card {
+        position: relative;
+        min-height: 340px;
+        padding: 46px 27px 28px;
+        border: 1px solid #c9ab70;
+        background: linear-gradient(145deg, #fffdf6, #f5efdf 58%, #fffdf6);
+        box-shadow:
+          5px 5px 0 #e9dec6,
+          7px 7px 0 #c8ad7a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .story-page-card:before,
+      .story-page-card:after {
+        content: "";
+        position: absolute;
         pointer-events: none;
+        inset: 8px;
+        border: 1px solid #e2d3ad;
+      }
+      .story-page-card:after {
+        inset: 13px;
+        border-color: #f0e7d2;
+      }
+      .story-year {
+        margin: 4px 0 7px;
+        color: #aa8b4d;
+        font:
+          400 30px/1.2 Marcellus,
+          Georgia,
+          serif;
+        letter-spacing: 0.08em;
+      }
+      .story-page-flourish {
+        width: 75px;
+        height: 15px;
+        margin-bottom: 5px;
+        color: #b99a5d;
+      }
+      .story-page-title {
+        margin: 0 0 12px;
+        color: #5d5246;
+        font:
+          600 18px/1.4 Georgia,
+          serif;
+      }
+      .story-page-text {
+        margin: 0;
+        color: #75685a;
+        font:
+          16px/1.75 Georgia,
+          serif;
+      }
+      .story-page-number {
+        margin: auto 0 0;
+        padding-top: 20px;
+        color: #9b895f;
+        font:
+          11px/1.2 Marcellus,
+          Georgia,
+          serif;
+        letter-spacing: 0.12em;
+      }
+      .story-navigation {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 24px;
+      }
+      .story-arrow {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border: 1px solid #d8c69b;
+        border-radius: 50%;
+        background: #faf7ef;
+        color: #6c5b43;
+        font:
+          22px/1 Georgia,
+          serif;
+      }
+      .story-arrow:disabled {
+        opacity: 0.35;
+      }
+      .story-dots {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .story-dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #d9cfb7;
+      }
+      .story-dot.active {
+        background: #aa8b4d;
+      }
+      .story-back {
+        display: block;
+        margin: 20px auto 0;
+        padding: 6px 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: #a09783;
+        font-size: 8px;
+        letter-spacing: 0.25em;
+      }
+      .story-page-card {
+        touch-action: pan-y;
       }
       .invitation-poster {
         display: block;
@@ -643,94 +755,65 @@
           id="storyBook"
           aria-label="Tap the book to open our story"
         >
-          <svg class="story-cover-art" viewBox="0 0 240 310" aria-hidden="true">
-            <path d="M10 10h220v290H10z" fill="none" stroke="#dbc58e" />
-            <path d="M16 16h208v278H16z" fill="none" stroke="#eee2c7" />
-            <g fill="#718965" opacity=".8">
-              <path
-                d="M18 70Q8 38 26 20q4 22 2 36 8-23 26-28-8 23-23 36 20-14 35-7-15 18-40 15l-8 25z"
-              />
-              <path
-                d="M221 234q16 24-2 55-5-20-3-36-9 21-26 25 8-20 23-34-20 11-34 3 15-16 38-11l7-22z"
-              />
-              <path
-                d="M23 85q20 11 42 9m-48-22 30 5m165 134q-18-9-40-7m49 26-28-4"
-                fill="none"
-                stroke="#718965"
-                stroke-width="2"
-              />
-            </g>
-            <g fill="#f6efe0" stroke="#c5a971" stroke-width="1">
-              <g transform="translate(40 42)">
-                <circle r="13" />
-                <circle r="4" fill="#d5b86f" />
-              </g>
-              <g transform="translate(57 62)">
-                <circle r="10" />
-                <circle r="3" fill="#d5b86f" />
-              </g>
-              <g transform="translate(199 258)">
-                <circle r="14" />
-                <circle r="4" fill="#d5b86f" />
-              </g>
-              <g transform="translate(181 278)">
-                <circle r="10" />
-                <circle r="3" fill="#d5b86f" />
-              </g>
-            </g>
-            <g transform="translate(120 150)">
-              <ellipse
-                cx="0"
-                cy="93"
-                rx="49"
-                ry="7"
-                fill="#8a785f"
-                opacity=".18"
-              />
-              <path
-                d="M-29 26q-18 10-16 35l-8 39q22 13 57 0l-8-43q-1-22-25-31z"
-                fill="#8b2333"
-              />
-              <path
-                d="M-30 30q-4 35-25 70m30-57q14 33 27 59"
-                fill="none"
-                stroke="#d6b36c"
-                stroke-width="2"
-              />
-              <path
-                d="M17 27q-8-7-17 0l-13 14 8 12 8-9 2 46h29l-3-48 9 10 8-12-16-13q-6-5-15 0z"
-                fill="#34434d"
-              />
-              <path d="m2 29 8 8 8-8-4 19H6z" fill="#f4ead7" />
-              <circle cx="-25" cy="13" r="12" fill="#bf8664" />
-              <circle cx="15" cy="12" r="12" fill="#bf8664" />
-              <path
-                d="M-37 12q1-19 13-16 10 2 10 16l-7-7-12 3zm40-1Q4-8 17-7q12 3 10 20l-6-8-10-2z"
-                fill="#302924"
-              />
-            </g>
-            <path
-              d="M30 105q18 15 25 34m154-34q-18 15-25 34"
-              fill="none"
-              stroke="#c5a971"
-              stroke-width="1"
-            />
-          </svg>
-          <span class="story-cover-label">S &amp; R</span>
-        </button>
-        <p class="book-instruction" id="bookInstruction">
-          TAP THE BOOK TO OPEN
-        </p>
-        <div class="story-video-frame" id="storyVideoFrame" hidden>
           <video
-            class="story-video"
-            id="storyVideo"
+            class="story-cover-video"
+            id="storyCoverVideo"
+            autoplay
+            muted
+            loop
             playsinline
             preload="metadata"
-            aria-label="Sakuni and Ravindu's story"
+            tabindex="-1"
+            aria-hidden="true"
           >
             <source src="videos/Our%20Story.mp4" type="video/mp4" />
           </video>
+        </button>
+        <button class="book-instruction" id="bookInstruction" type="button">
+          TAP THE BOOK TO OPEN
+        </button>
+        <div class="story-pager" id="storyPager" hidden>
+          <article
+            class="story-page-card"
+            id="storyPageCard"
+            tabindex="0"
+            aria-live="polite"
+          >
+            <p class="story-year" id="storyYear"></p>
+            <svg
+              class="story-page-flourish"
+              viewBox="0 0 75 15"
+              aria-hidden="true"
+            >
+              <path d="M0 7.5h29m17 0h29" stroke="currentColor" fill="none" />
+              <path d="m37.5 2 4.5 5.5-4.5 5.5L33 7.5z" fill="currentColor" />
+            </svg>
+            <h3 class="story-page-title" id="storyPageTitle"></h3>
+            <p class="story-page-text" id="storyPageText"></p>
+            <p class="story-page-number" id="storyPageNumber"></p>
+          </article>
+          <div class="story-navigation" aria-label="Story pages">
+            <button
+              class="story-arrow"
+              id="storyPrevious"
+              type="button"
+              aria-label="Previous page"
+            >
+              ‹
+            </button>
+            <div class="story-dots" id="storyDots"></div>
+            <button
+              class="story-arrow"
+              id="storyNext"
+              type="button"
+              aria-label="Next page"
+            >
+              ›
+            </button>
+          </div>
+          <button class="story-back" id="storyBack" type="button">
+            BACK TO COVER
+          </button>
         </div>
       </section>
       <section>
@@ -808,6 +891,9 @@
       let invitationOpened = false;
       $("open").onclick = () => {
         invitationOpened = true;
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
         video.muted = false;
         startVideoPlayback();
         $("gate").classList.add("go");
@@ -979,9 +1065,12 @@
       };
       const video = $("invitationVideo");
       const storyBook = $("storyBook");
-      const storyVideo = $("storyVideo");
-      const storyVideoFrame = $("storyVideoFrame");
+      const storyCoverVideo = $("storyCoverVideo");
+      const storyPager = $("storyPager");
       const bookInstruction = $("bookInstruction");
+      const storyBack = $("storyBack");
+      const storyPageCard = $("storyPageCard");
+      const storyDots = $("storyDots");
       const musicButton = $("music");
       let activeVideo = video;
       let storyOpened = false;
@@ -1009,61 +1098,109 @@
           });
         }
       };
+      const storyPages = [
+        {
+          year: "2022",
+          title: "First Met",
+          text: "A proposal brought us together. I came to see her, and one meeting felt like the beginning of something special.",
+        },
+        {
+          year: "2022",
+          title: "She Came Home",
+          text: "That same year, she visited our home. Our families smiled, and it already felt like she belonged.",
+        },
+        {
+          year: "2023",
+          title: "Falling in Love",
+          text: "Slowly, without planning it, we both felt it. Two hearts, one feeling: love.",
+        },
+        {
+          year: "2027",
+          title: "Our Wedding",
+          text: "Two families, one celebration. Today, our story becomes forever.",
+        },
+      ];
+      let currentStoryPage = 0;
+      const renderStoryPage = (index) => {
+        currentStoryPage = Math.max(0, Math.min(index, storyPages.length - 1));
+        const page = storyPages[currentStoryPage];
+        $("storyYear").textContent = page.year;
+        $("storyPageTitle").textContent = page.title;
+        $("storyPageText").textContent = page.text;
+        $("storyPageNumber").textContent =
+          currentStoryPage + 1 + " / " + storyPages.length;
+        $("storyPrevious").disabled = currentStoryPage === 0;
+        $("storyNext").disabled = currentStoryPage === storyPages.length - 1;
+        storyDots.querySelectorAll(".story-dot").forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === currentStoryPage);
+          dot.setAttribute(
+            "aria-current",
+            dotIndex === currentStoryPage ? "page" : "false",
+          );
+        });
+      };
+      storyDots.innerHTML = storyPages
+        .map(
+          (_, index) =>
+            '<button class="story-dot" type="button" aria-label="Go to story page ' +
+            (index + 1) +
+            '" data-page="' +
+            index +
+            '"></button>',
+        )
+        .join("");
+      storyDots.querySelectorAll(".story-dot").forEach((dot) => {
+        dot.onclick = () => renderStoryPage(Number(dot.dataset.page));
+      });
+      $("storyPrevious").onclick = () => renderStoryPage(currentStoryPage - 1);
+      $("storyNext").onclick = () => renderStoryPage(currentStoryPage + 1);
+      storyPageCard.onkeydown = (event) => {
+        if (event.key === "ArrowLeft") renderStoryPage(currentStoryPage - 1);
+        if (event.key === "ArrowRight") renderStoryPage(currentStoryPage + 1);
+      };
+      let swipeStartX = null;
+      storyPageCard.onpointerdown = (event) => (swipeStartX = event.clientX);
+      storyPageCard.onpointerup = (event) => {
+        if (swipeStartX === null) return;
+        const distance = event.clientX - swipeStartX;
+        if (distance < -35) renderStoryPage(currentStoryPage + 1);
+        if (distance > 35) renderStoryPage(currentStoryPage - 1);
+        swipeStartX = null;
+      };
+      renderStoryPage(0);
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) return;
-        if (storyOpened && storyVideo.paused) {
-          startStoryPlayback();
-        } else if (invitationOpened && video.paused) {
+        if (!storyOpened && !storyBook.hidden && storyCoverVideo.paused) {
+          storyCoverVideo.play().catch(() => {});
+        }
+        if (invitationOpened && video.paused) {
           startVideoPlayback();
         }
       });
       video.onvolumechange = updateMusicButton;
-      const startStoryPlayback = () => {
-        const playback = storyVideo.play();
-        if (playback) {
-          playback.catch(() => {
-            storyVideo.muted = true;
-            updateMusicButton();
-            storyVideo.play().catch(() => {});
-          });
-        }
-      };
-      storyBook.onclick = () => {
+      const openStory = () => {
+        if (storyOpened) return;
         storyOpened = true;
-        activeVideo = storyVideo;
-        updateMusicButton();
-        video.pause();
+        storyCoverVideo.pause();
         storyBook.hidden = true;
         bookInstruction.hidden = true;
-        storyVideoFrame.hidden = false;
-        startStoryPlayback();
+        storyPager.hidden = false;
+        renderStoryPage(0);
+        storyPager.scrollIntoView({ behavior: "smooth", block: "start" });
       };
-      storyVideo.addEventListener("pause", () => {
-        if (storyOpened && !document.hidden) startStoryPlayback();
-      });
-      storyVideo.onended = () => {
+      storyBook.onclick = openStory;
+      bookInstruction.onclick = openStory;
+      storyBack.onclick = () => {
         storyOpened = false;
-        storyVideoFrame.hidden = true;
+        storyPager.hidden = true;
         storyBook.hidden = false;
         bookInstruction.hidden = false;
-        activeVideo = video;
-        updateMusicButton();
-        startVideoPlayback();
-      };
-      storyVideo.onerror = () => {
-        if (!storyOpened) return;
-        storyOpened = false;
-        storyVideoFrame.hidden = true;
-        storyBook.hidden = false;
-        bookInstruction.hidden = false;
-        activeVideo = video;
-        updateMusicButton();
+        storyCoverVideo.play().catch(() => {});
       };
       musicButton.onclick = () => {
         activeVideo.muted = !activeVideo.muted;
         if (activeVideo.paused) {
-          if (activeVideo === storyVideo) startStoryPlayback();
-          else startVideoPlayback();
+          startVideoPlayback();
         }
         updateMusicButton();
       };
