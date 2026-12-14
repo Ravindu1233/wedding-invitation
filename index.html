@@ -15,7 +15,12 @@
       href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="images/Wedding.jpg" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      href="images/Wedding.jpg"
+      fetchpriority="high"
+    />
     <style>
       :root {
         --bg: #f5f1e8;
@@ -90,127 +95,53 @@
         cursor: pointer;
       }
       #gate {
-        --paper: #f4f0e8;
         position: fixed;
         inset: 0;
         z-index: 9;
         overflow: hidden;
-        background: var(--paper);
-        color: #b7a27a;
+        display: grid;
+        place-items: center;
+        background: #f7f3e8;
         transition:
           opacity 1s ease,
           visibility 1s ease;
       }
-      #gate:before,
-      #gate:after {
-        content: "";
+      #openingVideo {
         position: absolute;
-        top: 44.5%;
-        width: calc(50% - 55px);
-        height: 1px;
-        background: linear-gradient(90deg, transparent, #cfc3a6);
-        box-shadow: 0 1px 2px #d8cfbd;
-      }
-      #gate:before {
-        left: 0;
-        transform: rotate(18deg);
-      }
-      #gate:after {
-        right: 0;
-        transform: rotate(-18deg);
-        background: linear-gradient(90deg, #cfc3a6, transparent);
-      }
-      #open {
-        position: absolute;
-        top: 49%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 154px;
-        height: 154px;
-        padding: 0;
-        border-radius: 50%;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         border: 0;
-        background: radial-gradient(
-          ellipse at 34% 24%,
-          #d74b51 0,
-          #a20e1a 34%,
-          #700812 69%,
-          #47040a 100%
-        );
-        box-shadow:
-          inset 0 2px 4px #ff8b8b,
-          inset 0 -7px 9px #390207,
-          0 3px 5px #8d8270;
-        cursor: pointer;
-        transition:
-          transform 0.7s ease,
-          opacity 0.5s ease;
-        z-index: 1;
+        object-fit: contain;
+        background: #f7f3e8;
+        pointer-events: none;
       }
-      #open:before {
-        content: "";
+      #openingPrompt {
         position: absolute;
-        inset: 9px;
-        border: 2px solid #45040a;
-        border-radius: 44% 56% 50% 48% / 52% 44% 56% 48%;
-        box-shadow:
-          inset 0 0 0 2px #c2383c,
-          inset 0 2px 5px #300206;
-      }
-      #open:after {
-        content: "";
-        position: absolute;
-        inset: 20px;
-        border: 1px solid #d64c50;
-        border-radius: 50%;
-        box-shadow: 0 2px 3px #390207;
-      }
-      .seal-heart {
-        position: absolute;
-        z-index: 2;
         left: 50%;
-        top: 50%;
-        width: 44px;
-        height: 40px;
-        transform: translate(-50%, -45%);
-        filter: drop-shadow(0 3px 2px #390207);
-      }
-      .seal-heart path {
-        fill: url(#heartRed);
-        stroke: #56050b;
-        stroke-width: 2;
-      }
-      .gate-copy {
-        position: absolute;
-        left: 16px;
-        right: 16px;
-        bottom: calc(8% + env(safe-area-inset-bottom, 0px));
-        text-align: center;
-        color: #ad966e;
-      }
-      .gate-names {
-        margin: 0 0 18px;
+        bottom: calc(9% + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        padding: 13px 25px;
+        border: 1px solid #c7ad75;
+        border-radius: 99px;
+        background: rgba(250, 247, 238, 0.92);
+        color: #7d6747;
         font:
-          italic 18px/1.3 Marcellus,
-          Georgia,
-          serif;
-      }
-      .gate-hint {
-        margin: 0;
-        font:
-          600 10px/1.5 Figtree,
+          600 10px/1.4 Figtree,
           system-ui,
           sans-serif;
-        letter-spacing: 0.34em;
-        color: #b8b0a2;
+        letter-spacing: 0.25em;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+      }
+      #gate.playing #openingPrompt {
+        opacity: 0;
+        pointer-events: none;
       }
       #gate.go {
         opacity: 0;
         visibility: hidden;
-      }
-      #gate.go #open {
-        transform: translate(-50%, -50%) scale(1.35);
-        opacity: 0;
       }
       .lotus {
         width: 150px;
@@ -651,41 +582,24 @@
       }
       @media (prefers-reduced-motion: reduce) {
         #gate,
-        #open {
+        #openingPrompt {
           transition: none;
-        }
-      }
-      @media (max-height: 600px) {
-        #open {
-          width: 126px;
-          height: 126px;
-        }
-        .gate-copy {
-          bottom: calc(6% + env(safe-area-inset-bottom, 0px));
         }
       }
     </style>
   </head>
   <body>
-    <div id="gate" aria-label="Wedding invitation envelope">
-      <button id="open" aria-label="Open the invitation">
-        <svg class="seal-heart" viewBox="0 0 48 44" aria-hidden="true">
-          <defs>
-            <linearGradient id="heartRed" x1="0" y1="0" x2="0.8" y2="1">
-              <stop stop-color="#ed7473" />
-              <stop offset=".45" stop-color="#9c101a" />
-              <stop offset="1" stop-color="#60050c" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M24 40 5.8 22.8C-4 11.3 11.6-2 23.4 11.2 34.6-2 51 10.6 42 22.8Z"
-          />
-        </svg>
-      </button>
-      <div class="gate-copy">
-        <p class="gate-names">Sakuni &amp; Ravindu</p>
-        <p class="gate-hint">TAP THE SEAL TO OPEN</p>
-      </div>
+    <div id="gate" aria-label="Wedding opening video">
+      <video
+        id="openingVideo"
+        playsinline
+        preload="metadata"
+        poster="images/Wedding.jpg"
+        aria-label="Tap to play the wedding opening video"
+      >
+        <source src="videos/Opening.mp4" type="video/mp4" />
+      </video>
+      <button id="openingPrompt" type="button">TAP TO PLAY</button>
     </div>
     <main>
       <section class="hero">
@@ -891,16 +805,44 @@
       const g = new URLSearchParams(location.search).get("to") || h;
       $("name").value = g || "";
       let invitationOpened = false;
-      $("open").onclick = () => {
+      let openingStarted = false;
+      const openingVideo = $("openingVideo");
+      const gate = $("gate");
+      gate.addEventListener("click", () => {
+        if (openingStarted) return;
+        openingStarted = true;
+        openingVideo.muted = false;
+        gate.classList.add("playing");
+        const playback = openingVideo.play();
+        if (playback) {
+          playback.catch(() => {
+            openingVideo.muted = true;
+            const retry = openingVideo.play();
+            if (retry) {
+              retry.catch(() => {
+                openingStarted = false;
+                gate.classList.remove("playing");
+              });
+            }
+          });
+        }
+      });
+      openingVideo.addEventListener("ended", () => {
         invitationOpened = true;
         window.scrollTo(0, 0);
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
-        video.muted = false;
-        startVideoPlayback();
-        $("gate").classList.add("go");
-        setTimeout(() => $("gate").remove(), 1500);
-      };
+        gate.classList.add("go");
+        setTimeout(() => {
+          gate.remove();
+          startVideoPlayback();
+        }, 900);
+      });
+      openingVideo.addEventListener("error", () => {
+        openingStarted = false;
+        gate.classList.remove("playing");
+        $("openingPrompt").textContent = "TAP TO RETRY";
+      });
       const start = new Date(C.start);
       $("guestName").textContent = g
         ? "Dear " + g + ","
