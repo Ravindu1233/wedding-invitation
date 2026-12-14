@@ -615,6 +615,78 @@
       .celebration-calendar {
         margin-top: 12px;
       }
+      .venue-section {
+        padding: 36px 20px 42px;
+        color: #67594b;
+        background-color: #f7f3e8;
+        background-image: repeating-linear-gradient(
+          0deg,
+          #8f795012 0 1px,
+          transparent 1px 4px
+        );
+      }
+      .venue-kicker {
+        margin: 0 0 7px;
+        color: #aa8b4d;
+        font-size: 9px;
+        letter-spacing: 0.3em;
+      }
+      .venue-heading {
+        margin: 0;
+        color: #66584a;
+        font:
+          400 25px/1.3 Marcellus,
+          Georgia,
+          serif;
+        letter-spacing: 0.08em;
+      }
+      .venue-heading span {
+        color: #8a2936;
+      }
+      .venue-art {
+        display: block;
+        width: 100%;
+        height: 195px;
+        margin: 6px auto 0;
+        object-fit: contain;
+      }
+      .venue-script {
+        margin: -2px 0 0;
+        color: #9d8769;
+        font:
+          italic 25px/1.3 Georgia,
+          serif;
+      }
+      .venue-name {
+        margin: 0 0 4px;
+        color: #67594b;
+        font:
+          400 18px/1.4 Marcellus,
+          Georgia,
+          serif;
+        letter-spacing: 0.06em;
+      }
+      .venue-address {
+        margin: 0 0 10px;
+        color: #877968;
+        font:
+          14px/1.6 Georgia,
+          serif;
+      }
+      .venue-actions {
+        margin: 10px 0 14px;
+      }
+      .venue-actions .btn {
+        margin: 4px;
+      }
+      .venue-map {
+        display: block;
+        width: 100%;
+        height: 250px;
+        border: 1px solid #d7c69d;
+        border-radius: 4px;
+        background: #eee8da;
+      }
       .invitation-poster {
         display: block;
         width: 100%;
@@ -915,10 +987,47 @@
           >Add to Google Calendar</a
         >
       </section>
-      <section>
-        <h2 data-c="venue"></h2>
-        <p data-c="address"></p>
-        <a class="btn" id="map" target="_blank" rel="noopener">Open in Maps</a>
+      <section class="venue-section">
+        <p class="venue-kicker">WHERE WE CELEBRATE</p>
+        <h2 class="venue-heading">THE <span>VENUE</span></h2>
+        <svg
+          class="celebration-divider"
+          viewBox="0 0 130 18"
+          aria-hidden="true"
+        >
+          <path d="M0 9h51m28 0h51" stroke="currentColor" fill="none" />
+          <path d="m65 3 5 6-5 6-5-6z" fill="currentColor" />
+        </svg>
+        <img
+          class="venue-art"
+          src="images/Hotel.jpg"
+          alt="Illustration of the wedding venue"
+          loading="lazy"
+        />
+        <p class="venue-script">The Venue</p>
+        <h3 class="venue-name" data-c="venue"></h3>
+        <p class="venue-address" data-c="address"></p>
+        <div class="venue-actions">
+          <a
+            class="btn"
+            id="map"
+            href="https://maps.app.goo.gl/mz7HtkYYrJQQrE5X8?g_st=iw"
+            target="_blank"
+            rel="noopener"
+            >Open in Maps</a
+          >
+          <a class="btn" id="venuePhone" href="tel:0717440309"
+            >Call the venue</a
+          >
+        </div>
+        <iframe
+          class="venue-map"
+          title="Map to Vihanga Reception Hall"
+          src="https://maps.google.com/maps?q=Vihanga%20Reception%20Hall%2C%20Atigala%20Road%2C%20Wataraka%2C%20Padukka&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
       </section>
       <section>
         <h2>Will you join us?</h2>
@@ -959,8 +1068,8 @@
         parents: "Daughter of Mr. & Mrs. Perera · Son of Mr. & Mrs. Jayasuriya",
         start: "2027-03-11T19:00:00+05:30",
         end: "2027-03-11T23:30:00+05:30",
-        venue: "Your Venue Name",
-        address: "Venue address, Colombo",
+        venue: "Vihanga Reception Hall",
+        address: "ආටිගල පාර වටරැක, Padukka",
         whatsapp: "94700000000",
         brideTel: "+94700000000",
         groomTel: "+94700000000",
@@ -1166,9 +1275,7 @@
         enc = encodeURIComponent;
       $("cal").href =
         `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(C.bride + " & " + C.groom + " Wedding")}&dates=${z(C.start)}/${z(C.end)}&location=${enc(C.venue + ", " + C.address)}`;
-      $("map").href =
-        "https://www.google.com/maps/search/?api=1&query=" +
-        enc(C.venue + ", " + C.address);
+      $("map").href = "https://maps.app.goo.gl/mz7HtkYYrJQQrE5X8?g_st=iw";
       $("c1").href = "tel:" + C.brideTel;
       $("c2").href = "tel:" + C.groomTel;
       $("rsvp").onsubmit = (e) => {
