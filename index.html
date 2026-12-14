@@ -884,6 +884,20 @@
         letter-spacing: 0.2em;
         cursor: pointer;
       }
+      #rsvp .rsvp-submit:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      #rsvpStatus:empty {
+        display: none;
+      }
+      .rsvp-honey {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
       #music {
         position: fixed;
         right: max(18px, calc((100vw - 430px) / 2 + 18px));
@@ -1221,7 +1235,21 @@
               >
             </div>
           </fieldset>
+          <input
+            class="rsvp-honey"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
           <button class="rsvp-submit" type="submit">SEND MY REPLY</button>
+          <p
+            id="rsvpStatus"
+            class="rsvp-description"
+            role="status"
+            aria-live="polite"
+          ></p>
         </form>
       </section>
       <section>
@@ -1239,6 +1267,8 @@
         parents: "Daughter of Mr. & Mrs. Perera · Son of Mr. & Mrs. Jayasuriya",
         start: "2027-03-11T19:00:00+05:30",
         end: "2027-03-11T23:30:00+05:30",
+        rsvpEndpoint:
+          "https://script.google.com/macros/s/AKfycbzZueRTO8h2ylSh2yT6gxjz3dS_791vFfADW5hn4z2RrAH_IHv7q5vByz5pgjeQlMBn/exec",
         venue: "Vihanga Reception Hall",
         address: "ආටිගල පාර වටරැක, Padukka",
         whatsapp: "94700000000",
@@ -1451,10 +1481,41 @@
       $("c2").href = "tel:" + C.groomTel;
       $("rsvp").onsubmit = (e) => {
         e.preventDefault();
-        window.open(
-          `https://wa.me/${C.whatsapp}?text=${enc(`RSVP from ${$("name").value}: ${document.querySelector('input[name="attendance"]:checked').value}.`)}`,
-          "_blank",
-        );
+        const status = $("rsvpStatus");
+        const submit = document.querySelector("#rsvp .rsvp-submit");
+        const endpoint = C.rsvpEndpoint;
+        if (!endpoint.startsWith("https://script.google.com/macros/s/")) {
+          status.textContent =
+            "Email replies are not connected yet. Please contact the couple directly.";
+          return;
+        }
+        submit.disabled = true;
+        status.textContent = "Sending your reply…";
+        const payload = new URLSearchParams({
+          name: $("name").value.trim(),
+          attendance: document.querySelector('input[name="attendance"]:checked')
+            .value,
+          website: document.querySelector('#rsvp [name="website"]').value,
+        });
+        fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          },
+          body: payload,
+        })
+          .then(() => {
+            status.textContent = "Thank you. Your reply has been sent.";
+            $("rsvp").reset();
+          })
+          .catch(() => {
+            status.textContent =
+              "We couldn’t send your reply. Please try again or contact the couple.";
+          })
+          .finally(() => {
+            submit.disabled = false;
+          });
       };
       const video = $("invitationVideo");
       const storyBook = $("storyBook");
