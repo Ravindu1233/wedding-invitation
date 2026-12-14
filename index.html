@@ -645,11 +645,11 @@
       }
       .venue-art {
         display: block;
-        width: min(220px, 70vw);
-        height: min(390px, 124vw);
+        width: 100%;
+        height: 205px;
         margin: 10px auto 0;
-        aspect-ratio: 9 / 16;
         object-fit: cover;
+        object-position: center 50%;
         border: 1px solid #d7c69d;
         box-shadow: 0 4px 12px #695c3c20;
       }
@@ -676,19 +676,36 @@
           14px/1.6 Georgia,
           serif;
       }
-      .venue-actions {
-        margin: 10px 0 14px;
-      }
-      .venue-actions .btn {
-        margin: 4px;
+      .venue-map-wrap {
+        position: relative;
+        margin-top: 16px;
       }
       .venue-map {
         display: block;
         width: 100%;
-        height: 250px;
+        height: 280px;
         border: 1px solid #d7c69d;
         border-radius: 4px;
         background: #eee8da;
+      }
+      .venue-map-link {
+        position: absolute;
+        top: 9px;
+        left: 9px;
+        margin: 0;
+        padding: 7px 11px;
+        border: 1px solid #d7c69d;
+        border-radius: 4px;
+        background: #fffdf8;
+        color: #2873b9;
+        font-size: 12px;
+        text-decoration: none;
+        box-shadow: 0 1px 4px #0002;
+      }
+      .venue-call {
+        margin: 10px 0 0;
+        color: #8a7655;
+        font-size: 13px;
       }
       .invitation-poster {
         display: block;
@@ -1010,27 +1027,29 @@
         <p class="venue-script">The Venue</p>
         <h3 class="venue-name" data-c="venue"></h3>
         <p class="venue-address" data-c="address"></p>
-        <div class="venue-actions">
+        <div class="venue-map-wrap">
+          <iframe
+            class="venue-map"
+            title="Map to Vihanga Reception Hall"
+            src="https://maps.google.com/maps?q=Vihanga%20Reception%20Hall%2C%20Atigala%20Road%2C%20Wataraka%2C%20Padukka&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
           <a
-            class="btn"
+            class="venue-map-link"
             id="map"
             href="https://maps.app.goo.gl/mz7HtkYYrJQQrE5X8?g_st=iw"
             target="_blank"
             rel="noopener"
-            >Open in Maps</a
-          >
-          <a class="btn" id="venuePhone" href="tel:0717440309"
-            >Call the venue</a
+            >Open in Maps ↗</a
           >
         </div>
-        <iframe
-          class="venue-map"
-          title="Map to Vihanga Reception Hall"
-          src="https://maps.google.com/maps?q=Vihanga%20Reception%20Hall%2C%20Atigala%20Road%2C%20Wataraka%2C%20Padukka&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
+        <p class="venue-call">
+          <a id="venuePhone" href="tel:0717440309"
+            >Call Vihanga Reception Hall · 071 744 0309</a
+          >
+        </p>
       </section>
       <section>
         <h2>Will you join us?</h2>
