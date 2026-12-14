@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nethmi and Kavin, Homecoming</title>
+<meta name="claude:search" content="A mobile digital wedding invitation with opening doors, a countdown, a scratch-to-reveal date, the couple's story, schedule, venue link and RSVP by WhatsApp. Teal and marigold with a lotus motif.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ee;--ink:#16302f;--teal:#0f4c4a;--gold:#c58a1e;--lotus:#b84a73;--card:#fbfdfa;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1f1f;--ink:#e6efe8;--teal:#7fc4bb;--card:#142c2b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1f1f;--ink:#e6efe8;--teal:#7fc4bb;--card:#142c2b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;text-align:center}
+main{max-width:430px;margin:auto}section{padding:48px 24px}
+h1,h2,.big{font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--teal);line-height:1.2;margin:0 0 12px}
+h1{font-size:46px}h2{font-size:30px}
+button,.btn,input,select{font:inherit;border-radius:99px;padding:12px 22px;border:1px solid var(--gold);background:var(--card);color:var(--ink)}
+.btn{display:inline-block;text-decoration:none;margin:6px}
+.main{background:#0f4c4a;color:#fff;cursor:pointer}
+#gate{position:fixed;inset:0;z-index:9;display:flex;perspective:1200px}
+.door{flex:1;background:#0f4c4a;border:10px double #c58a1e;transition:transform 1.4s ease}
+.l{transform-origin:left}.r{transform-origin:right}
+#open{position:absolute;inset:0;margin:auto;width:220px;height:220px;border-radius:50%;background:#c58a1e;color:#10201f;border:6px double #10201f;cursor:pointer;transition:opacity .4s}
+#gate.go .l{transform:rotateY(-105deg)}#gate.go .r{transform:rotateY(105deg)}#gate.go #open{opacity:0}
+.lotus{width:150px;fill:var(--lotus)}
+.count{display:flex;justify-content:center;gap:18px}.count b{display:block;font:400 34px Marcellus,serif;color:var(--gold)}
+.scratch{position:relative;width:260px;height:150px;margin:auto;border-radius:130px 130px 16px 16px;overflow:hidden;background:var(--card);display:grid;place-content:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+details,.item{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;text-align:left}
+summary{cursor:pointer;font-family:Marcellus,serif;font-size:19px}
+.item{border-left:5px solid var(--gold)}
+form{display:grid;gap:12px}
+#music{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8}
+@media(prefers-reduced-motion:reduce){.door{transition:none}}
+</style>
+</head>
+<body>
+<div id="gate"><div class="door l"></div><div class="door r"></div><button id="open"><span id="guest"></span><br><br>Tap to open</button></div>
+<main>
+<section>
+<svg class="lotus" viewBox="0 0 100 60" aria-hidden="true"><path d="M50 4Q66 28 50 55Q34 28 50 4ZM20 16Q48 24 48 55Q22 48 20 16ZM80 16Q52 24 52 55Q78 48 80 16ZM3 34Q30 34 46 56Q17 60 3 34ZM97 34Q70 34 54 56Q83 60 97 34Z"/></svg>
+<p>With the blessings of our parents</p>
+<h1><span data-c="bride"></span><br>&amp;<br><span data-c="groom"></span></h1>
+<p data-c="parents"></p>
+<p>invite you to our homecoming</p>
+<div class="count" id="count"></div>
+</section>
+<section>
+<h2>Scratch to see the day</h2>
+<div class="scratch"><div class="big" id="date" style="font-size:24px"></div><canvas id="cv" width="260" height="150"></canvas></div>
+<button id="reveal" style="margin-top:12px">Show the date</button>
+</section>
+<section>
+<h2>Our story</h2>
+<details><summary>How we met</summary>One rainy afternoon at the campus library, we reached for the same book.</details>
+<details><summary>The proposal</summary>A quiet evening by the sea, one ring and a very quick yes.</details>
+<details><summary>Now</summary>Two families, one home, and a party we want you at.</details>
+</section>
+<section>
+<h2>The evening</h2>
+<div class="item"><b>7.00 PM, Reception</b><br>Welcome drinks and toasts</div>
+<div class="item"><b>8.30 PM, Dinner and dancing</b><br>Food, first dance, celebration</div>
+<a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
+</section>
+<section>
+<h2 data-c="venue"></h2>
+<p data-c="address"></p>
+<a class="btn" id="map" target="_blank" rel="noopener">Open in Maps</a>
+</section>
+<section>
+<h2>Will you join us?</h2>
+<form id="rsvp">
+<input id="name" placeholder="Your name" required aria-label="Your name">
+<select id="att" aria-label="Attending"><option>Yes, we will be there</option><option>Sorry, we can’t make it</option></select>
+<input id="num" type="number" min="1" max="10" value="2" aria-label="Number of guests">
+<button class="main">Reply on WhatsApp</button>
+</form>
+</section>
+<section>
+<p class="big" style="font-size:28px">See you there</p>
+<a class="btn" id="c1">Call bride</a><a class="btn" id="c2">Call groom</a>
+</section>
+</main>
+<button id="music" aria-label="Music on or off">♪ Off</button>
+<script>
+// EDIT YOUR DETAILS HERE
+const C={
+ bride:"Nethmi", groom:"Kavin",
+ parents:"Daughter of Mr. & Mrs. Perera · Son of Mr. & Mrs. Jayasuriya",
+ start:"2027-02-20T19:00:00+05:30", end:"2027-02-20T23:30:00+05:30",
+ venue:"Your Venue Name", address:"Venue address, Colombo",
+ whatsapp:"94700000000", brideTel:"+94700000000", groomTel:"+94700000000"
+};
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-c]').forEach(e=>e.textContent=C[e.dataset.c]);
+// Guest name: link ending #to-Mr-and-Mrs-Silva (or ?to=... on your own hosting)
+const h=location.hash.startsWith('#to-')?location.hash.slice(4).replace(/-/g,' '):'';
+const g=new URLSearchParams(location.search).get('to')||h;
+$('guest').textContent=g?'Dear '+g:'You’re invited';$('name').value=g;
+$('open').onclick=()=>{$('gate').classList.add('go');setTimeout(()=>$('gate').remove(),1500)};
+const start=new Date(C.start);
+$('date').textContent=start.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Colombo'});
+function tick(){let s=Math.max(0,(start-Date.now())/1000|0);
+ $('count').innerHTML=[['days',86400],['hours',3600],['mins',60],['secs',1]].map(([n,v])=>{const q=s/v|0;s%=v;return `<div><b>${q}</b>${n}</div>`}).join('')}
+tick();setInterval(tick,1000);
+const cv=$('cv'),x=cv.getContext('2d');x.fillStyle='#c58a1e';x.fillRect(0,0,260,150);
+x.fillStyle='#10201f';x.font='18px sans-serif';x.textAlign='center';x.fillText('Scratch here',130,85);
+let down=false,n=0;
+const rub=e=>{if(!down)return;const r=cv.getBoundingClientRect();x.globalCompositeOperation='destination-out';x.beginPath();x.arc((e.clientX-r.left)*260/r.width,(e.clientY-r.top)*150/r.height,18,0,7);x.fill();if(++n>45)cv.remove()};
+cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);rub(e)};cv.onpointermove=rub;cv.onpointerup=()=>down=false;
+$('reveal').onclick=()=>{cv.remove();$('reveal').remove()};
+const z=d=>new Date(d).toISOString().replace(/[-:]|\.\d{3}/g,''),enc=encodeURIComponent;
+$('cal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(C.bride+' & '+C.groom+' Homecoming')}&dates=${z(C.start)}/${z(C.end)}&location=${enc(C.venue+', '+C.address)}`;
+$('map').href='https://www.google.com/maps/search/?api=1&query='+enc(C.venue+', '+C.address);
+$('c1').href='tel:'+C.brideTel;$('c2').href='tel:'+C.groomTel;
+$('rsvp').onsubmit=e=>{e.preventDefault();window.open(`https://wa.me/${C.whatsapp}?text=${enc(`RSVP from ${$('name').value}: ${$('att').value}. Guests: ${$('num').value}`)}`,'_blank')};
+// Soft generated chimes, so no music file is needed
+let ac,timer,i=0;
+$('music').onclick=()=>{
+ if(timer){clearInterval(timer);timer=0;$('music').textContent='♪ Off';return}
+ ac=ac||new AudioContext();ac.resume();$('music').textContent='♪ On';
+ timer=setInterval(()=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.frequency.value=[523,659,784,880,784,659,587,659][i++%8];v.gain.setValueAtTime(.08,t);v.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1.5)},650);
+};
+</script>
+</body>
+</html>
