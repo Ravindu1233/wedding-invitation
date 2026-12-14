@@ -1050,11 +1050,10 @@
           <video
             class="story-cover-video"
             id="storyCoverVideo"
-            autoplay
             muted
             loop
             playsinline
-            preload="metadata"
+          preload="none"
             poster="images/Our%20Story.jpg"
             tabindex="-1"
             aria-hidden="true"
@@ -1572,6 +1571,19 @@
       const video = $("invitationVideo");
       const storyBook = $("storyBook");
       const storyCoverVideo = $("storyCoverVideo");
+      const storyCoverObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && invitationOpened && !storyOpened && !document.hidden) {
+              storyCoverVideo.play().catch(() => {});
+            } else if (!entry.isIntersecting) {
+              storyCoverVideo.pause();
+            }
+          });
+        },
+        { rootMargin: "180px 0px" },
+      );
+      storyCoverObserver.observe(storyBook);
       const storyPager = $("storyPager");
       const bookInstruction = $("bookInstruction");
       const storyBack = $("storyBack");
@@ -1676,7 +1688,16 @@
       renderStoryPage(0);
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) return;
-        if (!storyOpened && !storyBook.hidden && storyCoverVideo.paused) {
+        const storyBounds = storyBook.getBoundingClientRect();
+        const storyNearViewport =
+          storyBounds.bottom >= -180 && storyBounds.top <= window.innerHeight + 180;
+        if (
+          invitationOpened &&
+          !storyOpened &&
+          !storyBook.hidden &&
+          storyNearViewport &&
+          storyCoverVideo.paused
+        ) {
           storyCoverVideo.play().catch(() => {});
         }
         if (invitationOpened && video.paused) {
