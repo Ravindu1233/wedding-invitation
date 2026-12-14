@@ -624,21 +624,107 @@
           ></canvas>
         </div>
       </section>
-      <section>
-        <h2>Our story</h2>
-        <details>
-          <summary>How we met</summary>
-          One rainy afternoon at the campus library, we reached for the same
-          book.
-        </details>
-        <details>
-          <summary>The proposal</summary>
-          A quiet evening by the sea, one ring and a very quick yes.
-        </details>
-        <details>
-          <summary>Now</summary>
-          Two families, one home, and a party we want you at.
-        </details>
+      <section class="story-section">
+        <p class="story-kicker">HOW IT BEGAN</p>
+        <h2 class="story-title">OUR <span>STORY</span></h2>
+        <svg class="story-divider" viewBox="0 0 145 18" aria-hidden="true">
+          <path d="M0 9h58m29 0h58" stroke="currentColor" fill="none" />
+          <path d="m72.5 3 5 6-5 6-5-6z" fill="currentColor" />
+        </svg>
+        <button
+          class="story-book"
+          id="storyBook"
+          aria-label="Tap the book to open our story"
+        >
+          <svg class="story-cover-art" viewBox="0 0 240 310" aria-hidden="true">
+            <path d="M10 10h220v290H10z" fill="none" stroke="#dbc58e" />
+            <path d="M16 16h208v278H16z" fill="none" stroke="#eee2c7" />
+            <g fill="#718965" opacity=".8">
+              <path
+                d="M18 70Q8 38 26 20q4 22 2 36 8-23 26-28-8 23-23 36 20-14 35-7-15 18-40 15l-8 25z"
+              />
+              <path
+                d="M221 234q16 24-2 55-5-20-3-36-9 21-26 25 8-20 23-34-20 11-34 3 15-16 38-11l7-22z"
+              />
+              <path
+                d="M23 85q20 11 42 9m-48-22 30 5m165 134q-18-9-40-7m49 26-28-4"
+                fill="none"
+                stroke="#718965"
+                stroke-width="2"
+              />
+            </g>
+            <g fill="#f6efe0" stroke="#c5a971" stroke-width="1">
+              <g transform="translate(40 42)">
+                <circle r="13" />
+                <circle r="4" fill="#d5b86f" />
+              </g>
+              <g transform="translate(57 62)">
+                <circle r="10" />
+                <circle r="3" fill="#d5b86f" />
+              </g>
+              <g transform="translate(199 258)">
+                <circle r="14" />
+                <circle r="4" fill="#d5b86f" />
+              </g>
+              <g transform="translate(181 278)">
+                <circle r="10" />
+                <circle r="3" fill="#d5b86f" />
+              </g>
+            </g>
+            <g transform="translate(120 150)">
+              <ellipse
+                cx="0"
+                cy="93"
+                rx="49"
+                ry="7"
+                fill="#8a785f"
+                opacity=".18"
+              />
+              <path
+                d="M-29 26q-18 10-16 35l-8 39q22 13 57 0l-8-43q-1-22-25-31z"
+                fill="#8b2333"
+              />
+              <path
+                d="M-30 30q-4 35-25 70m30-57q14 33 27 59"
+                fill="none"
+                stroke="#d6b36c"
+                stroke-width="2"
+              />
+              <path
+                d="M17 27q-8-7-17 0l-13 14 8 12 8-9 2 46h29l-3-48 9 10 8-12-16-13q-6-5-15 0z"
+                fill="#34434d"
+              />
+              <path d="m2 29 8 8 8-8-4 19H6z" fill="#f4ead7" />
+              <circle cx="-25" cy="13" r="12" fill="#bf8664" />
+              <circle cx="15" cy="12" r="12" fill="#bf8664" />
+              <path
+                d="M-37 12q1-19 13-16 10 2 10 16l-7-7-12 3zm40-1Q4-8 17-7q12 3 10 20l-6-8-10-2z"
+                fill="#302924"
+              />
+            </g>
+            <path
+              d="M30 105q18 15 25 34m154-34q-18 15-25 34"
+              fill="none"
+              stroke="#c5a971"
+              stroke-width="1"
+            />
+          </svg>
+          <span class="story-cover-label">S &amp; R</span>
+        </button>
+        <p class="book-instruction" id="bookInstruction">
+          TAP THE BOOK TO OPEN
+        </p>
+        <div class="story-video-frame" id="storyVideoFrame" hidden>
+          <video
+            class="story-video"
+            id="storyVideo"
+            playsinline
+            preload="metadata"
+            aria-label="Sakuni and Ravindu's story"
+          >
+            <source src="videos/Our%20Story.mp4" type="video/mp4" />
+          </video>
+        </div>
       </section>
       <section>
         <h2>The evening</h2>
