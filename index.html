@@ -353,6 +353,8 @@
         display: block;
         width: 100%;
         height: auto;
+        pointer-events: none;
+        user-select: none;
       }
       .scratch {
         position: relative;
@@ -468,8 +470,8 @@
           muted
           loop
           playsinline
-          controls
           preload="metadata"
+          tabindex="-1"
           aria-label="Wedding invitation video for Sakuni and Ravindu"
         >
           <source src="videos/Wedding.mp4" type="video/mp4" />
@@ -586,8 +588,8 @@
         bride: "Sakuni",
         groom: "Ravindu",
         parents: "Daughter of Mr. & Mrs. Perera · Son of Mr. & Mrs. Jayasuriya",
-        start: "2027-02-20T19:00:00+05:30",
-        end: "2027-02-20T23:30:00+05:30",
+        start: "2027-03-11T19:00:00+05:30",
+        end: "2027-03-11T23:30:00+05:30",
         venue: "Your Venue Name",
         address: "Venue address, Colombo",
         whatsapp: "94700000000",
@@ -604,7 +606,9 @@
         : "";
       const g = new URLSearchParams(location.search).get("to") || h;
       $("name").value = g || "";
+      let invitationOpened = false;
       $("open").onclick = () => {
+        invitationOpened = true;
         const video = $("invitationVideo");
         video.muted = false;
         const playback = video.play();
@@ -701,6 +705,11 @@
       };
       const video = $("invitationVideo");
       const musicButton = $("music");
+      video.addEventListener("pause", () => {
+        if (!invitationOpened) return;
+        const playback = video.play();
+        if (playback) playback.catch(() => {});
+      });
       const updateMusicButton = () => {
         musicButton.setAttribute(
           "aria-label",
