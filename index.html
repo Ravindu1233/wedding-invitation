@@ -1,127 +1,725 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nethmi and Kavin, Homecoming</title>
-<meta name="claude:search" content="A mobile digital wedding invitation with opening doors, a countdown, a scratch-to-reveal date, the couple's story, schedule, venue link and RSVP by WhatsApp. Teal and marigold with a lotus motif.">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef3ee;--ink:#16302f;--teal:#0f4c4a;--gold:#c58a1e;--lotus:#b84a73;--card:#fbfdfa;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1f1f;--ink:#e6efe8;--teal:#7fc4bb;--card:#142c2b;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0c1f1f;--ink:#e6efe8;--teal:#7fc4bb;--card:#142c2b;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;text-align:center}
-main{max-width:430px;margin:auto}section{padding:48px 24px}
-h1,h2,.big{font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--teal);line-height:1.2;margin:0 0 12px}
-h1{font-size:46px}h2{font-size:30px}
-button,.btn,input,select{font:inherit;border-radius:99px;padding:12px 22px;border:1px solid var(--gold);background:var(--card);color:var(--ink)}
-.btn{display:inline-block;text-decoration:none;margin:6px}
-.main{background:#0f4c4a;color:#fff;cursor:pointer}
-#gate{position:fixed;inset:0;z-index:9;display:flex;perspective:1200px}
-.door{flex:1;background:#0f4c4a;border:10px double #c58a1e;transition:transform 1.4s ease}
-.l{transform-origin:left}.r{transform-origin:right}
-#open{position:absolute;inset:0;margin:auto;width:220px;height:220px;border-radius:50%;background:#c58a1e;color:#10201f;border:6px double #10201f;cursor:pointer;transition:opacity .4s}
-#gate.go .l{transform:rotateY(-105deg)}#gate.go .r{transform:rotateY(105deg)}#gate.go #open{opacity:0}
-.lotus{width:150px;fill:var(--lotus)}
-.count{display:flex;justify-content:center;gap:18px}.count b{display:block;font:400 34px Marcellus,serif;color:var(--gold)}
-.scratch{position:relative;width:260px;height:150px;margin:auto;border-radius:130px 130px 16px 16px;overflow:hidden;background:var(--card);display:grid;place-content:center}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-details,.item{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;text-align:left}
-summary{cursor:pointer;font-family:Marcellus,serif;font-size:19px}
-.item{border-left:5px solid var(--gold)}
-form{display:grid;gap:12px}
-#music{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8}
-@media(prefers-reduced-motion:reduce){.door{transition:none}}
-</style>
-</head>
-<body>
-<div id="gate"><div class="door l"></div><div class="door r"></div><button id="open"><span id="guest"></span><br><br>Tap to open</button></div>
-<main>
-<section>
-<svg class="lotus" viewBox="0 0 100 60" aria-hidden="true"><path d="M50 4Q66 28 50 55Q34 28 50 4ZM20 16Q48 24 48 55Q22 48 20 16ZM80 16Q52 24 52 55Q78 48 80 16ZM3 34Q30 34 46 56Q17 60 3 34ZM97 34Q70 34 54 56Q83 60 97 34Z"/></svg>
-<p>With the blessings of our parents</p>
-<h1><span data-c="bride"></span><br>&amp;<br><span data-c="groom"></span></h1>
-<p data-c="parents"></p>
-<p>invite you to our homecoming</p>
-<div class="count" id="count"></div>
-</section>
-<section>
-<h2>Scratch to see the day</h2>
-<div class="scratch"><div class="big" id="date" style="font-size:24px"></div><canvas id="cv" width="260" height="150"></canvas></div>
-<button id="reveal" style="margin-top:12px">Show the date</button>
-</section>
-<section>
-<h2>Our story</h2>
-<details><summary>How we met</summary>One rainy afternoon at the campus library, we reached for the same book.</details>
-<details><summary>The proposal</summary>A quiet evening by the sea, one ring and a very quick yes.</details>
-<details><summary>Now</summary>Two families, one home, and a party we want you at.</details>
-</section>
-<section>
-<h2>The evening</h2>
-<div class="item"><b>7.00 PM, Reception</b><br>Welcome drinks and toasts</div>
-<div class="item"><b>8.30 PM, Dinner and dancing</b><br>Food, first dance, celebration</div>
-<a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
-</section>
-<section>
-<h2 data-c="venue"></h2>
-<p data-c="address"></p>
-<a class="btn" id="map" target="_blank" rel="noopener">Open in Maps</a>
-</section>
-<section>
-<h2>Will you join us?</h2>
-<form id="rsvp">
-<input id="name" placeholder="Your name" required aria-label="Your name">
-<select id="att" aria-label="Attending"><option>Yes, we will be there</option><option>Sorry, we can’t make it</option></select>
-<input id="num" type="number" min="1" max="10" value="2" aria-label="Number of guests">
-<button class="main">Reply on WhatsApp</button>
-</form>
-</section>
-<section>
-<p class="big" style="font-size:28px">See you there</p>
-<a class="btn" id="c1">Call bride</a><a class="btn" id="c2">Call groom</a>
-</section>
-</main>
-<button id="music" aria-label="Music on or off">♪ Off</button>
-<script>
-// EDIT YOUR DETAILS HERE
-const C={
- bride:"Nethmi", groom:"Kavin",
- parents:"Daughter of Mr. & Mrs. Perera · Son of Mr. & Mrs. Jayasuriya",
- start:"2027-02-20T19:00:00+05:30", end:"2027-02-20T23:30:00+05:30",
- venue:"Your Venue Name", address:"Venue address, Colombo",
- whatsapp:"94700000000", brideTel:"+94700000000", groomTel:"+94700000000"
-};
-const $=id=>document.getElementById(id);
-document.querySelectorAll('[data-c]').forEach(e=>e.textContent=C[e.dataset.c]);
-// Guest name: link ending #to-Mr-and-Mrs-Silva (or ?to=... on your own hosting)
-const h=location.hash.startsWith('#to-')?location.hash.slice(4).replace(/-/g,' '):'';
-const g=new URLSearchParams(location.search).get('to')||h;
-$('guest').textContent=g?'Dear '+g:'You’re invited';$('name').value=g;
-$('open').onclick=()=>{$('gate').classList.add('go');setTimeout(()=>$('gate').remove(),1500)};
-const start=new Date(C.start);
-$('date').textContent=start.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Colombo'});
-function tick(){let s=Math.max(0,(start-Date.now())/1000|0);
- $('count').innerHTML=[['days',86400],['hours',3600],['mins',60],['secs',1]].map(([n,v])=>{const q=s/v|0;s%=v;return `<div><b>${q}</b>${n}</div>`}).join('')}
-tick();setInterval(tick,1000);
-const cv=$('cv'),x=cv.getContext('2d');x.fillStyle='#c58a1e';x.fillRect(0,0,260,150);
-x.fillStyle='#10201f';x.font='18px sans-serif';x.textAlign='center';x.fillText('Scratch here',130,85);
-let down=false,n=0;
-const rub=e=>{if(!down)return;const r=cv.getBoundingClientRect();x.globalCompositeOperation='destination-out';x.beginPath();x.arc((e.clientX-r.left)*260/r.width,(e.clientY-r.top)*150/r.height,18,0,7);x.fill();if(++n>45)cv.remove()};
-cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);rub(e)};cv.onpointermove=rub;cv.onpointerup=()=>down=false;
-$('reveal').onclick=()=>{cv.remove();$('reveal').remove()};
-const z=d=>new Date(d).toISOString().replace(/[-:]|\.\d{3}/g,''),enc=encodeURIComponent;
-$('cal').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(C.bride+' & '+C.groom+' Homecoming')}&dates=${z(C.start)}/${z(C.end)}&location=${enc(C.venue+', '+C.address)}`;
-$('map').href='https://www.google.com/maps/search/?api=1&query='+enc(C.venue+', '+C.address);
-$('c1').href='tel:'+C.brideTel;$('c2').href='tel:'+C.groomTel;
-$('rsvp').onsubmit=e=>{e.preventDefault();window.open(`https://wa.me/${C.whatsapp}?text=${enc(`RSVP from ${$('name').value}: ${$('att').value}. Guests: ${$('num').value}`)}`,'_blank')};
-// Soft generated chimes, so no music file is needed
-let ac,timer,i=0;
-$('music').onclick=()=>{
- if(timer){clearInterval(timer);timer=0;$('music').textContent='♪ Off';return}
- ac=ac||new AudioContext();ac.resume();$('music').textContent='♪ On';
- timer=setInterval(()=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.frequency.value=[523,659,784,880,784,659,587,659][i++%8];v.gain.setValueAtTime(.08,t);v.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1.5)},650);
-};
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Sakuni and Ravindu, Wedding</title>
+    <meta
+      name="claude:search"
+      content="A digital wedding invitation for Sakuni and Ravindu with a video invitation, countdown, wedding date, story, schedule, venue and RSVP."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f1e8;
+        --ink: #183c3a;
+        --teal: #174b49;
+        --gold: #c58a24;
+        --lotus: #b54c75;
+        --card: #fffaf0;
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: #f5f1e8;
+        color: var(--ink);
+        font:
+          16px/1.6 Figtree,
+          system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      main {
+        max-width: 430px;
+        margin: auto;
+        background: #f5f1e8;
+      }
+      section {
+        padding: 48px 24px;
+      }
+      h1,
+      h2,
+      .big {
+        font-family: Marcellus, Georgia, serif;
+        font-weight: 400;
+        color: var(--teal);
+        line-height: 1.2;
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-size: 46px;
+      }
+      h2 {
+        font-size: 30px;
+      }
+      button,
+      .btn,
+      input,
+      select {
+        font: inherit;
+        border-radius: 99px;
+        padding: 12px 22px;
+        border: 1px solid var(--gold);
+        background: var(--card);
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        margin: 6px;
+      }
+      .main {
+        background: #0f4c4a;
+        color: #fff;
+        cursor: pointer;
+      }
+      #gate {
+        --paper: #f4f0e8;
+        position: fixed;
+        inset: 0;
+        z-index: 9;
+        overflow: hidden;
+        background: var(--paper);
+        color: #b7a27a;
+        transition:
+          opacity 1s ease,
+          visibility 1s ease;
+      }
+      #gate:before,
+      #gate:after {
+        content: "";
+        position: absolute;
+        top: 44.5%;
+        width: calc(50% - 55px);
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #cfc3a6);
+        box-shadow: 0 1px 2px #d8cfbd;
+      }
+      #gate:before {
+        left: 0;
+        transform: rotate(18deg);
+      }
+      #gate:after {
+        right: 0;
+        transform: rotate(-18deg);
+        background: linear-gradient(90deg, #cfc3a6, transparent);
+      }
+      #open {
+        position: absolute;
+        top: 49%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 154px;
+        height: 154px;
+        padding: 0;
+        border-radius: 50%;
+        border: 0;
+        background: radial-gradient(
+          ellipse at 34% 24%,
+          #d74b51 0,
+          #a20e1a 34%,
+          #700812 69%,
+          #47040a 100%
+        );
+        box-shadow:
+          inset 0 2px 4px #ff8b8b,
+          inset 0 -7px 9px #390207,
+          0 3px 5px #8d8270;
+        cursor: pointer;
+        transition:
+          transform 0.7s ease,
+          opacity 0.5s ease;
+        z-index: 1;
+      }
+      #open:before {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 2px solid #45040a;
+        border-radius: 44% 56% 50% 48% / 52% 44% 56% 48%;
+        box-shadow:
+          inset 0 0 0 2px #c2383c,
+          inset 0 2px 5px #300206;
+      }
+      #open:after {
+        content: "";
+        position: absolute;
+        inset: 20px;
+        border: 1px solid #d64c50;
+        border-radius: 50%;
+        box-shadow: 0 2px 3px #390207;
+      }
+      .seal-heart {
+        position: absolute;
+        z-index: 2;
+        left: 50%;
+        top: 50%;
+        width: 44px;
+        height: 40px;
+        transform: translate(-50%, -45%);
+        filter: drop-shadow(0 3px 2px #390207);
+      }
+      .seal-heart path {
+        fill: url(#heartRed);
+        stroke: #56050b;
+        stroke-width: 2;
+      }
+      .gate-copy {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: calc(8% + env(safe-area-inset-bottom, 0px));
+        text-align: center;
+        color: #ad966e;
+      }
+      .gate-names {
+        margin: 0 0 18px;
+        font:
+          italic 18px/1.3 Marcellus,
+          Georgia,
+          serif;
+      }
+      .gate-hint {
+        margin: 0;
+        font:
+          600 10px/1.5 Figtree,
+          system-ui,
+          sans-serif;
+        letter-spacing: 0.34em;
+        color: #b8b0a2;
+      }
+      #gate.go {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #gate.go #open {
+        transform: translate(-50%, -50%) scale(1.35);
+        opacity: 0;
+      }
+      .lotus {
+        width: 150px;
+        fill: var(--lotus);
+      }
+      .count {
+        display: flex;
+        justify-content: center;
+        gap: 9px;
+        position: relative;
+        width: 100%;
+      }
+      .count b {
+        display: block;
+        font:
+          400 26px Marcellus,
+          Georgia,
+          serif;
+        color: #a87a31;
+        line-height: 1.15;
+      }
+      .count-card {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 4px 9px;
+        border: 1px solid #d7c9aa;
+        border-radius: 15px;
+        background: rgba(255, 252, 244, 0.94);
+        box-shadow: 0 3px 10px #796b4b18;
+      }
+      .count-card span {
+        display: block;
+        margin-top: 4px;
+        padding-top: 4px;
+        border-top: 1px solid #d8cbaa;
+        color: #a18c65;
+        font-size: 9px;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+        background: #f7f3e8;
+      }
+      .countdown-section {
+        padding: 22px 18px 34px;
+        background: #f7f3e8;
+      }
+      .wedding-note {
+        padding: 42px 24px 50px;
+        background-color: #f7f3e8;
+        background-image: repeating-linear-gradient(
+          0deg,
+          #8f79501a 0 1px,
+          transparent 1px 4px
+        );
+        color: #6d5948;
+      }
+      .wedding-heading {
+        margin: 0 0 24px;
+        color: #8a2936;
+        font:
+          400 27px/1.2 Marcellus,
+          Georgia,
+          serif;
+        letter-spacing: 0.24em;
+      }
+      .wedding-salutation {
+        margin: 0 0 13px;
+        color: #66574b;
+        font:
+          italic 21px/1.4 Georgia,
+          serif;
+      }
+      .wedding-invite-copy {
+        margin: 0 auto 24px;
+        color: #98876c;
+        font-size: 10px;
+        line-height: 1.85;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+      }
+      .heart-scratch {
+        position: relative;
+        width: min(290px, 84vw);
+        height: 260px;
+        margin: 0 auto;
+        filter: drop-shadow(0 4px 3px #7d683323);
+      }
+      .heart-scratch svg,
+      .heart-scratch canvas,
+      .heart-date {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .heart-scratch svg {
+        overflow: visible;
+      }
+      .heart-scratch .heart-outline {
+        fill: #faf6e9;
+        stroke: #c3a04d;
+        stroke-width: 2.5;
+      }
+      .heart-scratch .heart-inner {
+        fill: none;
+        stroke: #e4d4a6;
+        stroke-width: 1;
+      }
+      .heart-date {
+        display: grid;
+        place-content: center;
+        padding: 30px 20px 12px;
+        color: #715c43;
+        font:
+          italic 19px/1.4 Georgia,
+          serif;
+      }
+      #scratchCanvas {
+        inset: 6px 7px 9px;
+        width: calc(100% - 14px);
+        height: calc(100% - 15px);
+        clip-path: url(#heartClip);
+        touch-action: none;
+        cursor: grab;
+      }
+      .scratch-hint {
+        display: block;
+        margin-top: 9px;
+        color: #9b875e;
+        font:
+          600 8px/1.8 Figtree,
+          system-ui,
+          sans-serif;
+        letter-spacing: 0.24em;
+      }
+      .invitation-poster {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .scratch {
+        position: relative;
+        width: 260px;
+        height: 150px;
+        margin: auto;
+        border-radius: 130px 130px 16px 16px;
+        overflow: hidden;
+        background: var(--card);
+        display: grid;
+        place-content: center;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      details,
+      .item {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 16px;
+        margin: 12px 0;
+        text-align: left;
+      }
+      summary {
+        cursor: pointer;
+        font-family: Marcellus, serif;
+        font-size: 19px;
+      }
+      .item {
+        border-left: 5px solid var(--gold);
+      }
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      #music {
+        position: fixed;
+        right: max(18px, calc((100vw - 430px) / 2 + 18px));
+        bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+        z-index: 8;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        color: #fff8eb;
+        background: #8c2333;
+        box-shadow: 0 3px 9px #39231f55;
+        font-size: 0;
+      }
+      #music:before {
+        content: "\266B";
+        font-size: 13px;
+      }
+      #music[data-sound="off"]:after {
+        content: "";
+        position: absolute;
+        top: 11px;
+        right: 11px;
+        width: 24px;
+        height: 2px;
+        background: #fff8eb;
+        transform: rotate(-45deg);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #gate,
+        #open {
+          transition: none;
+        }
+      }
+      @media (max-height: 600px) {
+        #open {
+          width: 126px;
+          height: 126px;
+        }
+        .gate-copy {
+          bottom: calc(6% + env(safe-area-inset-bottom, 0px));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gate" aria-label="Wedding invitation envelope">
+      <button id="open" aria-label="Open the invitation">
+        <svg class="seal-heart" viewBox="0 0 48 44" aria-hidden="true">
+          <defs>
+            <linearGradient id="heartRed" x1="0" y1="0" x2="0.8" y2="1">
+              <stop stop-color="#ed7473" />
+              <stop offset=".45" stop-color="#9c101a" />
+              <stop offset="1" stop-color="#60050c" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M24 40 5.8 22.8C-4 11.3 11.6-2 23.4 11.2 34.6-2 51 10.6 42 22.8Z"
+          />
+        </svg>
+      </button>
+      <div class="gate-copy">
+        <p class="gate-names">Sakuni &amp; Ravindu</p>
+        <p class="gate-hint">TAP THE SEAL TO OPEN</p>
+      </div>
+    </div>
+    <main>
+      <section class="hero">
+        <video
+          id="invitationVideo"
+          class="invitation-poster"
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          aria-label="Wedding invitation video for Sakuni and Ravindu"
+        >
+          <source src="videos/Wedding.mp4" type="video/mp4" />
+          Your browser does not support HTML video.
+        </video>
+      </section>
+      <section class="countdown-section" aria-label="Wedding countdown">
+        <div class="count" id="count"></div>
+      </section>
+      <section class="wedding-note">
+        <h2 class="wedding-heading">WEDDING</h2>
+        <p class="wedding-salutation" id="guestName">
+          Dear family &amp; friends,
+        </p>
+        <p class="wedding-invite-copy">
+          With love, we invite you<br />to celebrate with us
+        </p>
+        <div class="heart-scratch">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <path
+                id="heartShape"
+                d="M50 94C44 87 8 61 5 38 1 14 28 5 43 20 47 24 49 28 50 32 51 28 53 24 57 20 72 5 99 14 95 38 92 61 56 87 50 94Z"
+              />
+              <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+                <path
+                  d="M.5 .94C.44 .87 .08 .61 .05 .38 .01 .14 .28 .05 .43 .2 .47 .24 .49 .28 .5 .32 .51 .28 .53 .24 .57 .2 .72 .05 .99 .14 .95 .38 .92 .61 .56 .87 .5 .94Z"
+                />
+              </clipPath>
+            </defs>
+            <use href="#heartShape" class="heart-outline" />
+            <use
+              href="#heartShape"
+              class="heart-inner"
+              transform="translate(0 1) scale(.98 .98)"
+            />
+          </svg>
+          <div class="heart-date" id="heartDate"></div>
+          <canvas
+            id="scratchCanvas"
+            width="276"
+            height="246"
+            aria-label="Scratch to reveal the wedding date"
+          ></canvas>
+        </div>
+      </section>
+      <section>
+        <h2>Our story</h2>
+        <details>
+          <summary>How we met</summary>
+          One rainy afternoon at the campus library, we reached for the same
+          book.
+        </details>
+        <details>
+          <summary>The proposal</summary>
+          A quiet evening by the sea, one ring and a very quick yes.
+        </details>
+        <details>
+          <summary>Now</summary>
+          Two families, one home, and a party we want you at.
+        </details>
+      </section>
+      <section>
+        <h2>The evening</h2>
+        <div class="item">
+          <b>7.00 PM, Reception</b><br />Welcome drinks and toasts
+        </div>
+        <div class="item">
+          <b>8.30 PM, Dinner and dancing</b><br />Food, first dance, celebration
+        </div>
+        <a class="btn" id="cal" target="_blank" rel="noopener"
+          >Add to Google Calendar</a
+        >
+      </section>
+      <section>
+        <h2 data-c="venue"></h2>
+        <p data-c="address"></p>
+        <a class="btn" id="map" target="_blank" rel="noopener">Open in Maps</a>
+      </section>
+      <section>
+        <h2>Will you join us?</h2>
+        <form id="rsvp">
+          <input
+            id="name"
+            placeholder="Your name"
+            required
+            aria-label="Your name"
+          />
+          <select id="att" aria-label="Attending">
+            <option>Yes, we will be there</option>
+            <option>Sorry, we can’t make it</option>
+          </select>
+          <input
+            id="num"
+            type="number"
+            min="1"
+            max="10"
+            value="2"
+            aria-label="Number of guests"
+          />
+          <button class="main">Reply on WhatsApp</button>
+        </form>
+      </section>
+      <section>
+        <p class="big" style="font-size: 28px">See you there</p>
+        <a class="btn" id="c1">Call bride</a
+        ><a class="btn" id="c2">Call groom</a>
+      </section>
+    </main>
+    <button id="music" aria-label="Toggle invitation video sound">Sound</button>
+    <script>
+      // EDIT YOUR DETAILS HERE
+      const C = {
+        bride: "Sakuni",
+        groom: "Ravindu",
+        parents: "Daughter of Mr. & Mrs. Perera · Son of Mr. & Mrs. Jayasuriya",
+        start: "2027-02-20T19:00:00+05:30",
+        end: "2027-02-20T23:30:00+05:30",
+        venue: "Your Venue Name",
+        address: "Venue address, Colombo",
+        whatsapp: "94700000000",
+        brideTel: "+94700000000",
+        groomTel: "+94700000000",
+      };
+      const $ = (id) => document.getElementById(id);
+      document
+        .querySelectorAll("[data-c]")
+        .forEach((e) => (e.textContent = C[e.dataset.c]));
+      // Guest name: link ending #to-Mr-and-Mrs-Silva (or ?to=... on your own hosting)
+      const h = location.hash.startsWith("#to-")
+        ? location.hash.slice(4).replace(/-/g, " ")
+        : "";
+      const g = new URLSearchParams(location.search).get("to") || h;
+      $("name").value = g || "";
+      $("open").onclick = () => {
+        const video = $("invitationVideo");
+        video.muted = false;
+        const playback = video.play();
+        if (playback) playback.catch(() => {});
+        $("gate").classList.add("go");
+        setTimeout(() => $("gate").remove(), 1500);
+      };
+      const start = new Date(C.start);
+      $("guestName").textContent = g
+        ? "Dear " + g + ","
+        : "Dear family & friends,";
+      const weddingDate = start.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Colombo",
+      });
+      $("heartDate").innerHTML =
+        weddingDate +
+        '<small class="scratch-hint">TO FIND OUR<br />WEDDING DATE</small>';
+      const scratchCanvas = $("scratchCanvas");
+      const scratchContext = scratchCanvas.getContext("2d");
+      scratchContext.fillStyle = "#e8d7a6";
+      scratchContext.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+      scratchContext.fillStyle = "#715c43";
+      scratchContext.textAlign = "center";
+      scratchContext.font = "italic 16px Georgia, serif";
+      scratchContext.fillText("Scratch here", scratchCanvas.width / 2, 103);
+      scratchContext.font = "600 9px Figtree, sans-serif";
+      scratchContext.letterSpacing = "2px";
+      scratchContext.fillText("TO FIND OUR", scratchCanvas.width / 2, 137);
+      scratchContext.fillText("WEDDING DATE", scratchCanvas.width / 2, 154);
+      let scratching = false;
+      let scratchedPoints = 0;
+      const scratchAt = (event) => {
+        if (!scratching) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x =
+          ((event.clientX - rect.left) * scratchCanvas.width) / rect.width;
+        const y =
+          ((event.clientY - rect.top) * scratchCanvas.height) / rect.height;
+        scratchContext.globalCompositeOperation = "destination-out";
+        scratchContext.beginPath();
+        scratchContext.arc(x, y, 18, 0, Math.PI * 2);
+        scratchContext.fill();
+        if (++scratchedPoints > 90) scratchCanvas.remove();
+      };
+      scratchCanvas.onpointerdown = (event) => {
+        scratching = true;
+        scratchCanvas.setPointerCapture(event.pointerId);
+        scratchAt(event);
+      };
+      scratchCanvas.onpointermove = scratchAt;
+      scratchCanvas.onpointerup = () => (scratching = false);
+      scratchCanvas.onpointercancel = () => (scratching = false);
+      function tick() {
+        let s = Math.max(0, ((start - Date.now()) / 1000) | 0);
+        $("count").innerHTML = [
+          ["DAYS", 86400],
+          ["HOURS", 3600],
+          ["MINUTES", 60],
+          ["SECONDS", 1],
+        ]
+          .map(([n, v]) => {
+            const q = (s / v) | 0;
+            s %= v;
+            return (
+              '<div class="count-card"><b>' +
+              q +
+              "</b><span>" +
+              n +
+              "</span></div>"
+            );
+          })
+          .join("");
+      }
+      tick();
+      setInterval(tick, 1000);
+      const z = (d) => new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, ""),
+        enc = encodeURIComponent;
+      $("cal").href =
+        `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(C.bride + " & " + C.groom + " Wedding")}&dates=${z(C.start)}/${z(C.end)}&location=${enc(C.venue + ", " + C.address)}`;
+      $("map").href =
+        "https://www.google.com/maps/search/?api=1&query=" +
+        enc(C.venue + ", " + C.address);
+      $("c1").href = "tel:" + C.brideTel;
+      $("c2").href = "tel:" + C.groomTel;
+      $("rsvp").onsubmit = (e) => {
+        e.preventDefault();
+        window.open(
+          `https://wa.me/${C.whatsapp}?text=${enc(`RSVP from ${$("name").value}: ${$("att").value}. Guests: ${$("num").value}`)}`,
+          "_blank",
+        );
+      };
+      const video = $("invitationVideo");
+      const musicButton = $("music");
+      const updateMusicButton = () => {
+        musicButton.setAttribute(
+          "aria-label",
+          video.muted
+            ? "Turn invitation sound on"
+            : "Turn invitation sound off",
+        );
+        musicButton.dataset.sound = video.muted ? "off" : "on";
+      };
+      video.onvolumechange = updateMusicButton;
+      musicButton.onclick = () => {
+        video.muted = !video.muted;
+        if (video.paused) {
+          const playback = video.play();
+          if (playback) playback.catch(() => {});
+        }
+        updateMusicButton();
+      };
+      updateMusicButton();
+    </script>
+  </body>
 </html>
