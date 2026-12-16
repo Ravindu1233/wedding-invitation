@@ -936,21 +936,27 @@
         color: var(--ink);
         background: var(--card);
         box-shadow: 0 3px 9px #39231f30;
+        display: grid;
+        place-items: center;
         font-size: 0;
       }
-      #music:before {
-        content: "\266B";
-        font-size: 13px;
+      #music svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
-      #music[data-sound="off"]:after {
-        content: "";
-        position: absolute;
-        top: 11px;
-        right: 11px;
-        width: 24px;
-        height: 2px;
-        background: var(--ink);
-        transform: rotate(-45deg);
+      #music[data-sound="off"] .sound-waves {
+        display: none;
+      }
+      #music[data-sound="off"] .sound-muted {
+        display: block;
+      }
+      #music .sound-muted {
+        display: none;
       }
       @media (prefers-reduced-motion: reduce) {
         #gate,
@@ -983,7 +989,6 @@
         <video
           id="invitationVideo"
           class="invitation-poster"
-          muted
           loop
           playsinline
           preload="metadata"
@@ -1291,7 +1296,14 @@
         </div>
       </section>
     </main>
-    <button id="music" aria-label="Toggle invitation video sound">Sound</button>
+    <button id="music" aria-label="Toggle invitation video sound" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
+        <path class="sound-waves" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12" />
+        <path class="sound-muted" d="m17 9 5 6m0-6-5 6" />
+      </svg>
+      Sound
+    </button>
     <script>
       // EDIT YOUR DETAILS HERE
       const C = {
