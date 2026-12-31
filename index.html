@@ -954,11 +954,13 @@
         color: var(--ink);
         background: var(--card);
         box-shadow: 0 3px 9px #39231f30;
-        display: grid;
-        place-items: center;
-        font-size: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
       }
       #music svg {
+        display: block;
         width: 22px;
         height: 22px;
         fill: none;
@@ -1321,7 +1323,6 @@
         <path class="sound-waves" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12" />
         <path class="sound-muted" d="m17 9 5 6m0-6-5 6" />
       </svg>
-      Sound
     </button>
     <script>
       // EDIT YOUR DETAILS HERE
