@@ -832,6 +832,24 @@
         margin: 0 0 27px;
         line-height: 1.7;
       }
+      .rsvp-invite-badge {
+        display: inline-block;
+        margin: -10px auto 22px;
+        padding: 6px 16px;
+        border: 1px solid #d7c69d;
+        border-radius: 99px;
+        background: #fffdf8;
+        color: #8a2936;
+        font:
+          600 10px/1.4 Figtree,
+          system-ui,
+          sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .rsvp-invite-badge:empty {
+        display: none;
+      }
       #rsvp {
         gap: 12px;
         text-align: left;
@@ -1238,6 +1256,7 @@
           can join the celebration.
         </p>
         <p class="rsvp-deadline">KINDLY REPLY BY THE 10TH OF JANUARY 2027</p>
+        <p id="rsvpInviteType" class="rsvp-invite-badge"></p>
         <form id="rsvp">
           <label class="rsvp-label" for="name">FULL NAME</label>
           <input
@@ -1342,12 +1361,26 @@
       document
         .querySelectorAll("[data-c]")
         .forEach((e) => (e.textContent = C[e.dataset.c]));
-      // Guest name: link ending #to-Mr-and-Mrs-Silva (or ?to=... on your own hosting)
+      // Guest name & invite type: ?to=Kasun&type=solo | ?type=family | #to-Kasun
+      const params = new URLSearchParams(location.search);
       const h = location.hash.startsWith("#to-")
         ? location.hash.slice(4).replace(/-/g, " ")
         : "";
-      const g = new URLSearchParams(location.search).get("to") || h;
-      $("name").value = g || "";
+      const g = (params.get("to") || h).trim();
+      const inviteType = (params.get("type") || "").trim().toLowerCase();
+      const rsvpName =
+        inviteType === "family" && g && !/family/i.test(g)
+          ? g + " & family"
+          : g;
+      $("name").value = rsvpName || "";
+      if (inviteType === "solo" && g) {
+        $("name").readOnly = true;
+      }
+      if (inviteType === "solo") {
+        $("rsvpInviteType").textContent = "Invited: 1 Person Only";
+      } else if (inviteType === "family") {
+        $("rsvpInviteType").textContent = "Invited: You & Your Family";
+      }
       let invitationOpened = false;
       let openingStarted = false;
       const openingVideo = $("openingVideo");
@@ -1388,9 +1421,20 @@
         $("openingPrompt").textContent = "TAP TO RETRY";
       });
       const start = new Date(C.start);
-      $("guestName").textContent = g
-        ? "Dear " + g + ","
-        : "Dear family & friends,";
+      $("guestName").textContent =
+        inviteType === "family"
+          ? g && !/family/i.test(g)
+            ? "Dear " + g + " & family,"
+            : g
+              ? "Dear " + g + ","
+              : "Dear you & your family,"
+          : inviteType === "solo"
+            ? g
+              ? "Dear " + g + ","
+              : "Dear friend,"
+            : g
+              ? "Dear " + g + ","
+              : "Dear family & friends,";
       const weddingDate = start.toLocaleDateString("en-GB", {
         day: "numeric",
         month: "long",
