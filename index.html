@@ -191,7 +191,7 @@
       .scroll-cue {
         position: absolute;
         left: 50%;
-        bottom: 24px;
+        bottom: calc(10% + env(safe-area-inset-bottom, 0px));
         z-index: 3;
         display: inline-flex;
         align-items: center;
